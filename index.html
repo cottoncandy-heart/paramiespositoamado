@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confieso que te amo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#8a5a6e;--deep:#e87fa3;--pastel:#ffb8cf;--palo:#fde4ec;--mint:#d4f1e4;--lav:#e6dcf8;--butter:#fff4c2;--sky:#d6ecff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff5f9 0%,#ffffff 45%,#f3efff 100%);min-height:100vh;overflow-x:hidden}
+#bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bgfx span{position:absolute;opacity:.5;animation:flota 9s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-24px) rotate(12deg)}}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 18px 60px}
+section{margin:56px 0;text-align:center}
+h1,h2{font-family:'Caveat',cursive;font-weight:700;color:var(--deep);margin:0}
+h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.05}
+h2{font-size:clamp(2.1rem,6vw,3rem);margin-bottom:18px}
+.sub{font-size:1.15rem;margin:.6rem 0 0}
+.chars{display:flex;justify-content:center;gap:22px;align-items:flex-end;margin:18px 0 6px}
+.chars svg{width:130px;height:auto;filter:drop-shadow(0 8px 10px rgba(232,127,163,.25));cursor:pointer;transition:transform .3s}
+.chars svg:hover{transform:translateY(-6px) rotate(-3deg)}
+.btn{font:500 1.05rem 'Fredoka',sans-serif;color:#fff;background:linear-gradient(135deg,#ffb8cf,#f08bb0);border:0;border-radius:99px;padding:12px 26px;cursor:pointer;box-shadow:0 8px 16px rgba(232,127,163,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.decretos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:left}
+.card{background:#fff;border:3px dashed var(--pastel);border-radius:22px;padding:18px 20px;box-shadow:0 8px 18px rgba(232,127,163,.15)}
+.card:nth-child(3n+2){background:var(--mint);border-color:#b5e3cc}
+.card:nth-child(3n){background:var(--lav);border-color:#cbbcf0}
+.card:nth-child(3n+1){background:var(--butter);border-color:#f5e08a}
+.card .n{font-family:'Caveat',cursive;font-size:1.2rem;font-weight:700;color:var(--deep)}
+.card p{font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.3;margin:4px 0 0}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;justify-items:center}
+.polaroid{background:#fff;padding:12px 12px 26px;border-radius:10px;box-shadow:0 10px 20px rgba(232,127,163,.2);transform:rotate(var(--r,0deg));transition:transform .3s;width:100%;max-width:260px;margin:0}
+.polaroid:hover{transform:rotate(0) scale(1.04)}
+.polaroid img,.ph{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;display:block;background:var(--palo)}
+.ph{display:none;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:1.4rem;color:var(--deep);text-align:center;padding:10px;border:2px dashed var(--pastel)}
+.polaroid figcaption{font-family:'Caveat',cursive;font-size:1.45rem;margin-top:8px;color:var(--ink)}
+.contador{display:inline-block;background:#fff;border-radius:99px;padding:12px 24px;border:2px solid var(--pastel);font-size:1.15rem;margin-top:14px}
+.contador b{color:var(--deep);font-size:1.4rem}
+.carta{background:#fff;border-radius:24px;padding:28px 26px;max-width:680px;margin:0 auto;border:3px solid var(--palo);box-shadow:0 14px 30px rgba(232,127,163,.18);font-family:'Caveat',cursive;font-size:1.6rem;line-height:1.4;text-align:left;position:relative}
+.carta::before{content:"♡";position:absolute;top:10px;right:18px;color:var(--pastel);font-size:1.6rem}
+.carta p{margin:0 0 .8rem}
+.firma{text-align:right;color:var(--deep);font-weight:700}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.on{opacity:1;transform:none}
+.fx{position:fixed;pointer-events:none;z-index:20;animation:sube 1.6s ease-out forwards}
+@keyframes sube{to{transform:translateY(-120px) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bgfx" aria-hidden="true"></div>
+<main>
+
+  <section class="hero">
+    <h1>Confieso que te amo</h1>
+    <p class="sub">Con el poder de mi corazón, hoy escribo todo lo que siento por ti</p>
+    <div class="chars">
+      <!-- Osito original con moño -->
+      <svg id="osito" viewBox="0 0 160 160" role="button" tabindex="0" aria-label="Toca al osito">
+        <circle cx="40" cy="42" r="22" fill="#e0ad8c"/>
+        <circle cx="120" cy="42" r="22" fill="#e0ad8c"/>
+        <circle cx="40" cy="42" r="11" fill="#ffd1dc"/>
+        <circle cx="120" cy="42" r="11" fill="#ffd1dc"/>
+        <circle cx="80" cy="92" r="58" fill="#e0ad8c"/>
+        <ellipse cx="80" cy="112" rx="26" ry="19" fill="#f8e3d3"/>
+        <circle cx="63" cy="86" r="5" fill="#5a3a46"/>
+        <circle cx="97" cy="86" r="5" fill="#5a3a46"/>
+        <ellipse cx="80" cy="102" rx="7" ry="5" fill="#5a3a46"/>
+        <circle cx="50" cy="104" r="7" fill="#ffb8cf" opacity=".75"/>
+        <circle cx="110" cy="104" r="7" fill="#ffb8cf" opacity=".75"/>
+        <path d="M72 115 Q80 123 88 115" stroke="#5a3a46" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M116 60 L134 48 L134 72Z M116 60 L98 48 L98 72Z" fill="#ff8fb3"/>
+        <circle cx="116" cy="60" r="5" fill="#ffd1dc"/>
+      </svg>
+      <!-- Conejito original con moño -->
+      <svg id="conejo" viewBox="0 0 160 160" role="button" tabindex="0" aria-label="Toca al conejito">
+        <ellipse cx="60" cy="38" rx="13" ry="34" fill="#fff" stroke="#f9c6d7" stroke-width="3"/>
+        <ellipse cx="100" cy="38" rx="13" ry="34" fill="#fff" stroke="#f9c6d7" stroke-width="3"/>
+        <ellipse cx="60" cy="40" rx="6" ry="24" fill="#ffd1dc"/>
+        <ellipse cx="100" cy="40" rx="6" ry="24" fill="#ffd1dc"/>
+        <circle cx="80" cy="100" r="50" fill="#fff" stroke="#f9c6d7" stroke-width="3"/>
+        <circle cx="64" cy="96" r="5" fill="#5a3a46"/>
+        <circle cx="96" cy="96" r="5" fill="#5a3a46"/>
+        <ellipse cx="80" cy="108" rx="5" ry="4" fill="#ff9fb8"/>
+        <circle cx="54" cy="110" r="7" fill="#ffb8cf" opacity=".7"/>
+        <circle cx="106" cy="110" r="7" fill="#ffb8cf" opacity=".7"/>
+        <path d="M74 116 Q80 121 86 116" stroke="#5a3a46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M110 68 L96 56 L96 80Z M110 68 L124 56 L124 80Z" fill="#c9b6f5"/>
+        <circle cx="110" cy="68" r="5" fill="#e6dcf8"/>
+      </svg>
+    </div>
+    <button class="btn" id="lluvia">Dime que me amas ♡</button>
+  </section>
+
+  <section>
+    <h2 class="reveal">Mis decretos de amor</h2>
+    <div class="decretos">
+      <div class="card reveal"><div class="n">Decreto 1</div><p>Que eres mi lugar seguro en cada día, aunque el día sea difícil.</p></div>
+      <div class="card reveal"><div class="n">Decreto 2</div><p>Que te elijo cada mañana, y cada mañana lo vuelvo a sentir igual de bonito.</p></div>
+      <div class="card reveal"><div class="n">Decreto 3</div><p>Que tu sonrisa es mi parte favorita de cualquier día.</p></div>
+      <div class="card reveal"><div class="n">Decreto 4</div><p>Que tus abrazos son el refugio más bonito que conozco.</p></div>
+      <div class="card reveal"><div class="n">Decreto 5</div><p>Que contigo hasta lo más simple se vuelve especial.</p></div>
+      <div class="card reveal"><div class="n">Decreto 6</div><p>Que te amaré más mañana de lo que te amo hoy, y pasado también.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Nuestros recuerdos</h2>
+    <div class="galeria">
+      <figure class="polaroid reveal" style="--r:-2deg">
+        <img src="fotos/1.jpg" alt="Braian y Regina en la cama, abrazados" onerror="this.hidden=true;this.nextElementSibling.style.display='flex'">
+        <div class="ph">Pon aquí tu foto<br>(fotos/1.jpg)</div>
+        <figcaption>Braian y Regina ♡</figcaption>
+      </figure>
+    </div>
+    <div class="contador reveal" id="contadorBox">Días de noviazgo: <b id="dias">—</b></div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Mi carta para ti</h2>
+    <div class="carta reveal">
+      <p>Braian, mi amor, con el poder de mi corazón confieso que eres lo más bonito que me ha pasado.</p>
+      <p>Decreto que cada detalle tuyo me hace querer quedarme a tu lado un poquito más, y un poquito más después de eso.</p>
+      <p>Te amo con la ternura de un osito, la alegría de un conejito con moño y todo el cariño que cabe en mi pecho.</p>
+      <p>Gracias por ser mi compañero, mi calma y mi risa favorita. Te amo más de lo que las palabras pueden decir.</p>
+      <p class="firma">Para siempre tuya, Regina ♡</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+
+  // Edita aquí: fecha en que empezó su historia, formato AAAA-MM-DD. Si lo dejas vacío, el contador se oculta.
+  const FECHA_INICIO = '2026-03-29';
+
+  // Fondo: flores, corazones y estrellitas pastel
+  const bg = $('#bgfx');
+  const simbolos = ['♡','✿','❀','☆','✦','♥'];
+  const colores = ['#f9b4c6','#fbc9d5','#ffe08a','#c9b6f5','#b5e3cc','#bfe0ff'];
+  const R = (a,b) => a + Math.random()*(b-a);
+  const P = a => a[Math.floor(Math.random()*a.length)];
+  for (let i=0;i<24;i++){
+    const s = document.createElement('span');
+    s.textContent = P(simbolos);
+    s.style.cssText = `left:${R(2,96)}%;top:${R(3,95)}%;font-size:${R(12,24)}px;color:${P(colores)};animation-duration:${R(6,11)}s;animation-delay:${R(-6,0)}s`;
+    bg.appendChild(s);
+  }
+
+  // Corazones que suben desde un punto
+  function corazones(x, y, n, dispersion=60){
+    for (let i=0;i<n;i++){
+      const s = document.createElement('span');
+      s.className = 'fx';
+      s.textContent = P(['♥','♡','♥','✦','✿']);
+      s.style.left = (x + R(-dispersion,dispersion)) + 'px';
+      s.style.top = (y + R(-20,20)) + 'px';
+      s.style.fontSize = R(16,30) + 'px';
+      s.style.color = P(colores);
+      s.style.animationDelay = R(0,.3) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }
+  }
+
+  // Interacciones con osito y conejito
+  ['#osito','#conejo'].forEach(sel => {
+    const el = $(sel);
+    const fn = e => {
+      const r = el.getBoundingClientRect();
+      corazones(r.left + r.width/2, r.top + r.height/3, 8, 50);
+    };
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); fn(); } });
+  });
+
+  // Botón: lluvia de corazones por toda la pantalla
+  $('#lluvia').addEventListener('click', () => {
+    for (let i=0;i<30;i++){
+      setTimeout(() => corazones(R(0,innerWidth), R(innerHeight*.5,innerHeight*.9), 1, 10), i*60);
+    }
+  });
+
+  // Contador de días
+  if (FECHA_INICIO) {
+    const dias = Math.floor((Date.now() - new Date(FECHA_INICIO + 'T00:00:00')) / 864e5);
+    $('#dias').textContent = dias.toLocaleString('es-MX');
+  } else {
+    $('#contadorBox').style.display = 'none';
+  }
+
+  // Aparecer al hacer scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); obs.unobserve(en.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+</script>
+</body>
+</html>
