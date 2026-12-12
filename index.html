@@ -47,12 +47,17 @@ h2{font-size:clamp(2.1rem,6vw,3rem);margin-bottom:18px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
 .reveal.on{opacity:1;transform:none}
 .fx{position:fixed;pointer-events:none;z-index:20;animation:sube 1.6s ease-out forwards}
+#mus{position:fixed;top:14px;right:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid var(--pastel);background:rgba(255,255,255,.92);color:var(--deep);font-size:22px;cursor:pointer;line-height:1;box-shadow:0 6px 14px rgba(232,127,163,.25)}
+#mus.off{color:#c9a0ab}
+#mus.off::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2px;background:#c9a0ab;transform:rotate(-45deg)}
+#mus:focus-visible{outline:3px solid #ff6f95;outline-offset:3px}
 @keyframes sube{to{transform:translateY(-120px) scale(.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"></div>
+<button id="mus" class="off" aria-label="Activar o desactivar la música">♪</button>
 <main>
 
   <section class="hero">
@@ -194,6 +199,43 @@ h2{font-size:clamp(2.1rem,6vw,3rem);margin-bottom:18px}
   } else {
     $('#contadorBox').style.display = 'none';
   }
+
+  // Cajita de música sintetizada (no usa archivos de audio)
+  let ac, mg, timer, step = 0, on = false;
+  const mel = [523.25,659.25,783.99,659.25,880,783.99,659.25,587.33,523.25,659.25,783.99,1046.5,880,783.99,659.25,0,587.33,698.46,880,698.46,783.99,659.25,587.33,523.25,440,523.25,659.25,587.33,523.25,0,392,0];
+  const bajo = [130.81,130.81,110,98];
+  function nota(f, t, d, tipo, v){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = tipo; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(v, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0008, t + d);
+    o.connect(g); g.connect(mg);
+    o.start(t); o.stop(t + d + .05);
+  }
+  function tick(){
+    const t = ac.currentTime + .05, f = mel[step % mel.length];
+    if (f) nota(f, t, 1.5, 'triangle', .5);
+    if (step % 8 === 0) nota(bajo[(step/8) % 4], t, 3, 'sine', .7);
+    step++;
+  }
+  $('#mus').addEventListener('click', e => {
+    const b = e.currentTarget;
+    if (!on) {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        mg = mg || ac.createGain();
+        mg.gain.value = .13;
+        mg.connect(ac.destination);
+        ac.resume();
+      } catch (err) { return; }
+      on = true; b.classList.remove('off');
+      timer = setInterval(tick, 420);
+    } else {
+      on = false; b.classList.add('off');
+      clearInterval(timer);
+    }
+  });
 
   // Aparecer al hacer scroll
   const obs = new IntersectionObserver(entries => {
